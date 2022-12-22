@@ -4,7 +4,7 @@ Die nachfolgenden Informationen sind unverbindlich und beschreiben ausschließli
 * Ermittlung Kälteertrag: dafür gibt es keine Sensoren, es wird berechnet.
 * Berechnung VL Soll über Heizkurve: es gibt keine exakte Berechnung von Vaillant, eine Annäherung (HT Forum): 
 
-$Vorlaufsoll = Wunschtemperatur + (2,8 * Heizkurve^{0,8})*(Wunschtemperatur - Außentemperatur)^{0,75}$
+$VL_{soll} = T_{wunsch} + (2,8 * Heizkurve^{0,8})*(T_{wunsch}- T_{außen})^{0,75}$
 
 # Einstellungen
 ## Flüstermodus
