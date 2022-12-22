@@ -1,5 +1,7 @@
 Welcome to the vaillant-arotherm-plus wiki!
 # Informationen
+* Ermittlung Kälteertrag: dafür gibt es keine Sensoren, es wird berechnet.
+* Berechnung VL Soll über Heizkurve: es gibt keine exakte Berechnung von Vaillant, eine Annäherung (HT Forum): Wunschtemp + (2,8 * Heizkurve^0,8)*((Wunschtemp - Außentemp)^0,75)
 # Einstellungen
 ## Flüstermodus
 * 40 % FB (Reduktion) = Maximale Kompressorleistung 60 %
