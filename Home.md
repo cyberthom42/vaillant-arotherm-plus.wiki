@@ -13,3 +13,4 @@ Welcome to the vaillant-arotherm-plus wiki!
 ** ECO - eigene Beobachtung:  Kompressor arbeitet konstat bei 40rpm
 ** ECO - Aussage Vaillant (Aussage Forumsmitglied): ECO arbeitet bis -7 Grad bei max . 50% Kompressorleistung , darunter wird die Begrenzung aufgehoben. Es sollte also möglich sein, den ECO-Modus permanent aktiviert zu haben.
 https://www.hausbau-forum.de/threads/vaillant-arotherm-plus-vwl-35-55-75.42822/post-610227
+> kjhklh
