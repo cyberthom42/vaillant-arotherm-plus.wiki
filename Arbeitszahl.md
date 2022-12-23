@@ -5,6 +5,9 @@ Durch Datenanalyse konnten wir folgende Beobachtung machen und verifizieren:
 
 Die Arbeitszahl, welche durch die Hydraulikstation ausgegeben wird, passt gut zur Arbeitszahl, die mit externen Stromzählern ermittelt wurden sowie aus der physikalischen Wärmeabgabe (Durchfluss, Vorlauftemperatur und Rücklauftemperatur).
 
+![image](https://user-images.githubusercontent.com/3678079/209337176-20fb448f-2b19-4541-a566-7565d68fbec8.png)
+
+
 # Eigene Ermittlung der AZ
 
 Die aktuelle Heizleistung ergibt sich aus Durchfluss, Vorlauftemperatur und Rücklauftemperatur (sowie Dichte und Wärmekapazität von Wasser)
