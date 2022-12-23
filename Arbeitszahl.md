@@ -16,4 +16,4 @@ Die aktuelle Heizleistung ergibt sich aus Durchfluss, Vorlauftemperatur und Rüc
 
 $Heizleistung = (T_{Vorlauf}-T_{Rücklauf}) * 1 \frac{kg}{l} * 1,16 \frac{Wh}{kg*K} * Durchfluss$
 
-Also
+Mithilfe dieser Werte lässt sich (auch unabhängig von der Vaillant-internen Ermittlung) ein Heizertrag errechnen. Da bei Enteisungen der Rücklauf > Vorlauf ist, werden diese mit negativem Vorzeichen vom Heizertrag abgezogen.
