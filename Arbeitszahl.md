@@ -1,0 +1,14 @@
+Die Arbeitszahl kann selbst ermittelt werden oder auch z.B. in der Hydraulikstation abgelesen werden.
+
+# Arbeitszahl Vaillant (Hydraulikstation)
+Durch Datenanalyse konnten wir folgende Beobachtung machen und verifizieren:
+
+Die Arbeitszahl, welche durch die Hydraulikstation ausgegeben wird, passt gut zur Arbeitszahl, die mit externen Stromzählern ermittelt wurden sowie aus der physikalischen Wärmeabgabe (Durchfluss, Vorlauftemperatur und Rücklauftemperatur).
+
+# Eigene Ermittlung der AZ
+
+Die aktuelle Heizleistung ergibt sich aus Durchfluss, Vorlauftemperatur und Rücklauftemperatur (sowie Dichte und Wärmekapazität von Wasser)
+
+$Heizleistung = (T_{Vorlauf}-T_{Rücklauf}) * 1 \frac{kg}{l} * 1,16 \frac{Wh}{kg*K} * Durchfluss$
+
+Also
