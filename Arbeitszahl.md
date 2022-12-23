@@ -3,7 +3,7 @@ Die Arbeitszahl kann selbst ermittelt werden oder auch z.B. in der Hydraulikstat
 # Arbeitszahl Vaillant (Hydraulikstation)
 Durch Datenanalyse konnten wir folgende Beobachtung machen und verifizieren:
 
-Die Arbeitszahl, welche durch die Hydraulikstation ausgegeben wird, passt gut zur Arbeitszahl, die mit externen Stromzählern ermittelt wurden sowie aus der physikalischen Wärmeabgabe (Durchfluss, Vorlauftemperatur und Rücklauftemperatur).
+**Die Arbeitszahl, welche durch die Hydraulikstation ausgegeben wird, passt gut zur Arbeitszahl, die mit externen Stromzählern ermittelt wurden sowie aus der physikalischen Wärmeabgabe (Durchfluss, Vorlauftemperatur und Rücklauftemperatur).**
 
 Folgendes Diagramm zeigt wie die Arbeitszahl Heizen im Fall der Wärmepumpe von cyberthom42 sehr genau passt zur eigenen ermittelten Arbeitszahl. Durch Abzug von 18 Watt auf den real ermittelten Stromverbrauch ergibt sich so diese Kurve.
 
