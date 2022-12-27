@@ -8,6 +8,9 @@ Möglicherweise leidet die Wärmepumpe unter unzureichend geschützten Steckkont
 
 Nachdem die Pumpe vollständig stromlos geschaltet wurde, kann man sich einmal diese Steckverbindung ansehen, eventuelle Nässe entfernen und mit Kontaktspray bearbeiten.
 
+![image](https://user-images.githubusercontent.com/3678079/209645282-26ea289c-60e8-436c-b4d2-0b2c4085c4d0.png)
+
+
 ![image](https://user-images.githubusercontent.com/3678079/209644893-e764bc5a-719b-4f42-9a10-2b1d0d7df39d.png)
 
 Für eine dauerhafte Lösung sollte ein Techniker den Steckkontakt tauschen. Möglicherweise ist es sinnvoll die Verbindung mit Isoliertape vor Nässe zu sichern.
