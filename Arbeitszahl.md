@@ -12,10 +12,18 @@ Dieser pauschale Abzug könnte einem festen Fehler im internen Zähler entsprech
 ![image](https://user-images.githubusercontent.com/3678079/209337176-20fb448f-2b19-4541-a566-7565d68fbec8.png)
 
 
-# Eigene Ermittlung der AZ
+# Heizlast
 
 Die aktuelle Heizleistung ergibt sich aus Durchfluss, Vorlauftemperatur und Rücklauftemperatur (sowie Dichte und Wärmekapazität von Wasser)
 
 $Heizleistung = (T_{Vorlauf}-T_{Rücklauf}) * 1 \frac{kg}{l} * 1,16 \frac{Wh}{kg*K} * Durchfluss$
 
 Mithilfe dieser Werte lässt sich (auch unabhängig von der Vaillant-internen Ermittlung) ein Heizertrag errechnen. Da bei Enteisungen der Rücklauf > Vorlauf ist, werden diese mit negativem Vorzeichen vom Heizertrag abgezogen.
+
+# Stromverbrauch und Energieertrag laut Vaillant
+
+Vaillant ermittelt den intern angegebenen Stromverbrauch für das Heizen vermutlich so:
+
+"Heizungspumpe an" UND "Keine Enteisung" DANN Strom_Heizen + Strom_Aktuell
+
+Da aber keine Enteisungen mitgerechnet werden, ist diese Angabe für eine eigene Berechnung der Arbeitszahl nutzlos. Die Vaillant-interne Arbeitszahlberechnung scheint anders zu funktionieren. Enteisungen haben hier eine Auswirkung auf die Arbeitszahl. Zumindest aber scheint die Arbeitszahl in der Hydraulikstation gut zu passen.
