@@ -1,0 +1,1 @@
+Dies soll eine Sammlung von möglichen Problemen und Fehlern sein, die die Wärmepumpe werfen kann.
