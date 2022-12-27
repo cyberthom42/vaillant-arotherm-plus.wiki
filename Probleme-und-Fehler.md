@@ -17,3 +17,4 @@ Nachdem die Pumpe vollständig stromlos geschaltet wurde, kann man sich einmal d
 
 Für eine dauerhafte Lösung sollte ein Techniker den Steckkontakt tauschen. Möglicherweise ist es sinnvoll die Verbindung mit Isoliertape vor Nässe zu sichern.
 
+Bastler außerhalb der Garantie könnten ansonsten auch versuchen die Verbindung zu löten und den Plastikstecker mit einer dauerhaften Lösung zu ersetzen.
