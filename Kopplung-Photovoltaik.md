@@ -6,6 +6,7 @@ Auf dem Controller (SensoComfort) muss dann noch Photovoltaik als Funktionsbeleg
 `Fachhandwerker -> Anlagenkonfiguration -> Konfiguration WP-Regelungsmodul -> ME`
 
 ## Dokumentation vs Bobachtungen
+### Dokumentation
 Die arotherm plus (z.B. 55/6) ist laut Vaillant PV-Ready. Vaillant beschreibt die Funktion PV-Ready wie folgt:
 
 _Misst der Wechselrichter, dass ausreichend Energie für die Wärmepumpe vorhanden ist, erhält die Wärmepumpen-Regelung (Punkt 3) das Signal und beginnt mit maximaler Leistung zu heizen und führt die Warmwasserbereitung bis zur maximalen durch. Die Wärmepumpe wird also bis zur maximalen Einsatzgrenze betrieben._
