@@ -16,5 +16,7 @@ Das ist (zumindest für die Kopplung mit dem PV-Ready Kontakt) schlicht und einf
 ### Beobachtung
 Eigentlich sollte sobald der Kontakt geschlossen wird als erstes der WW-Speicher geladen werden. Das ist nicht der Fall. Es wird zwar die Funktion "Warmwasser schnell" getriggert, diese führt aber nicht zu einer WW-Speicherladung (solange Ist Temp > Solltemp - Hysterese). Dieses Problem müssen wir noch weiter analysieren, das existiert auch wenn man am Controller oder über die App Warmwasser schnell aktiviert.
 
+* Im Heizbetrieb wird die Soll VL um ca. 5 Grad angehoben.
+
 * ebus-Beobachtung: Hc1ActualFlowTempDesired wird nicht angehoben, es wird aber die Soll-VL Temp im Feld `hmu SetMode` angehoben, dabei ist zu beobachten, dass das Energieintegral fällt, obwohl VL höher als `Hc1ActualFlowTempDesired` ist. 
 
