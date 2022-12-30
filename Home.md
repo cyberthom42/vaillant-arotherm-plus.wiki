@@ -7,15 +7,6 @@ Die nachfolgenden Informationen sind unverbindlich und beschreiben ausschließli
 
 $VL_{soll} = T_{wunsch} + (2,8 * Heizkurve^{0,8})*(T_{wunsch}- T_{außen})^{0,75}$
 
-## PV-Ready / SG-Ready
-### Vorbereitungen
-* Relais Kontakt des Wechselrichters mit Klemme X41 verbinden (lassen)
-* Im Controller (z.B. 720/720f) den Multifunktionseingang (ME) auf Photovoltaik stellen
-### Beobachtungen und Erfahrungen
-* Laut Anleitung sollte als erstes mit WW-Aufbereitung gestartet werden, dies ist nicht immer der Fall (nach weiteren Beobachtungen wird hier noch ergänzt)
-* Im Heizbetrieb wird die Soll VL um ca. 5 Grad angehoben (Beobachtungen müssen noch zeigen, ob die Soll VL immer angehoben wird oder die Soll RT, das resultiert dann auch in einer Anhebung der Soll VL
-* ebus-Beobachtung: Hc1ActualFlowTempDesired wird nicht angehoben, es wird aber die Soll-VL Temp im Feld `hmu SetMode` angehoben, dabei ist zu beobachten, dass das Energieintegral fällt, obwohl VL höher als `Hc1ActualFlowTempDesired` ist. 
-
 # Einstellungen
 ## Flüstermodus
 * 40 % FB (Reduktion) = Maximale Kompressorleistung 60 %
