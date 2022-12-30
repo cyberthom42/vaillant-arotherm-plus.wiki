@@ -10,3 +10,5 @@ Die arotherm plus (z.B. 55/6) ist laut Vaillant PV-Ready. Vaillant beschreibt di
 
 _Misst der Wechselrichter, dass ausreichend Energie für die Wärmepumpe vorhanden ist, erhält die Wärmepumpen-Regelung (Punkt 3) das Signal und beginnt mit maximaler Leistung zu heizen und führt die Warmwasserbereitung bis zur maximalen durch. Die Wärmepumpe wird also bis zur maximalen Einsatzgrenze betrieben._
 Quelle: [Was ist Photovoltaik ready (PV-ready)? ](https://www.vaillant.ch/privatkunden/ratgeber-heizung/heiztechniklexikon/pv-ready/)
+
+Das ist (zumindest für die Kopplung mit dem PV-Ready Kontakt) schlicht und einfach falsch. Siehe dazu weiter unten.
