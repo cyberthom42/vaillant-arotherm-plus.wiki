@@ -5,4 +5,7 @@ Zunächst muss der ME-Eingang mit dem Relais des Wechselrichters verbunden werde
 Auf dem Controller (SensoComfort) muss dann noch Photovoltaik als Funktionsbelegung konfiguriert werden unter:
 `Fachhandwerker -> Anlagenkonfiguration -> Konfiguration WP-Regelungsmodul -> ME`
 
-
+## Dokumentation vs Bobachtungen
+Die arotherm plus (z.B. 55/6) ist laut Vaillant PV-Ready. Vaillant beschreibt die Funktion PV-Ready wie folgt:
+_Misst der Wechselrichter, dass ausreichend Energie für die Wärmepumpe vorhanden ist, erhält die Wärmepumpen-Regelung (Punkt 3) das Signal und beginnt mit maximaler Leistung zu heizen und führt die Warmwasserbereitung bis zur maximalen [Vorlauftemperatur](https://www.vaillant.ch/privatkunden/ratgeber-heizung/heiztechniklexikon/vorlauftemperatur/) durch. Die Wärmepumpe wird also bis zur maximalen Einsatzgrenze betrieben._
+Quelle: [Was ist Photovoltaik ready (PV-ready)? ](https://www.vaillant.ch/privatkunden/ratgeber-heizung/heiztechniklexikon/pv-ready/)
