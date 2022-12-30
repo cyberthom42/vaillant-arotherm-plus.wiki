@@ -1,0 +1,1 @@
+Für die Lebensdauer von Wärmepumpen soll es hilfreich sein, wenn die Takte (Einschalten des Kompressors) minimiert werden. Hier werden die Gründe für das Takten, sowie einige Möglichkeiten dem mit Einstellungen entgegenzuwirken, beschrieben.
