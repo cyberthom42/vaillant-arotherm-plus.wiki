@@ -13,3 +13,6 @@ _Misst der Wechselrichter, dass ausreichend Energie für die Wärmepumpe vorhand
 Quelle: [Was ist Photovoltaik ready (PV-ready)? ](https://www.vaillant.ch/privatkunden/ratgeber-heizung/heiztechniklexikon/pv-ready/)
 
 Das ist (zumindest für die Kopplung mit dem PV-Ready Kontakt) schlicht und einfach falsch. Siehe dazu weiter unten.
+### Beobachtung
+Eigentlich sollte sobald der Kontakt geschlossen wird als erstes der WW-Speicher geladen werden. Das ist nicht der Fall. Es wird zwar die Funktion "Warmwasser schnell" getriggert, diese führt aber nicht zu einer WW-Speicherladung (solange Ist Temp > Solltemp - Hysterese). Dieses Problem müssen wir noch weiter analysieren, das existiert auch wenn man am Controller oder über die App Warmwasser schnell aktiviert.
+
