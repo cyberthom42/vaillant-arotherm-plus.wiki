@@ -1,0 +1,1 @@
+Der thermische Abgleich ist unerlässlich, um die Vorlauftemperatur der Wärmepumpe minimal zu halten. Je geringer der notwendige Vorlauf ist, um eine gewünschte Raumtemperatur zu erhalten, desto effizienter ist die Wärmepumpe.
