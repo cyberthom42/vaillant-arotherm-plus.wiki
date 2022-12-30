@@ -11,6 +11,9 @@ Folgendes Diagramm zeigt wie die Arbeitszahl Heizen im Fall der Wärmepumpe von 
 
 Dieser pauschale Abzug könnte einem festen Fehler im internen Zähler entsprechen. Oder einem Verbraucher, der nicht durch Vaillant gemessen wird. 13 Watt entspricht hier dem StandBy-Verbrauch.
 
+Blaue Kurve = Arbeitszahl des Monats Dezember laut Hydraulikstation
+Orange Kurve = Arbeitszahl berechnet anhand VL, RL, Durchfluss und elektrischer Leistung laut Zähler
+
 ![image](https://user-images.githubusercontent.com/3678079/209337176-20fb448f-2b19-4541-a566-7565d68fbec8.png)
 
 
