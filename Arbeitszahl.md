@@ -29,6 +29,9 @@ Mithilfe dieser Werte lässt sich (auch unabhängig von der Vaillant-internen Er
 
 Vaillant ermittelt den intern angegebenen Stromverbrauch für das Heizen vermutlich so:
 
-"Heizungspumpe an" UND "Keine Enteisung" DANN Strom_Heizen + Strom_Aktuell
+"Heizungspumpe an" UND "Keine Enteisung" DANN zählt Stromverbrauch zum Stromverbrauch (Heizen)
+
+<img width="519" alt="image" src="https://user-images.githubusercontent.com/3678079/210827589-a11d055a-149d-4a28-9eee-d50216880e68.png">
+
 
 Da aber keine Enteisungen mitgerechnet werden, ist diese Angabe für eine eigene Berechnung der Arbeitszahl nutzlos. Die Vaillant-interne Arbeitszahlberechnung scheint anders zu funktionieren. Enteisungen haben hier eine Auswirkung auf die Arbeitszahl. Zumindest aber scheint die Arbeitszahl in der Hydraulikstation gut zu passen.
