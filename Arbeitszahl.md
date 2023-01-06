@@ -14,8 +14,7 @@ Dieser pauschale Abzug könnte einem festen Fehler im internen Zähler entsprech
 Blaue Kurve = Arbeitszahl des Monats Dezember laut Hydraulikstation
 Orange Kurve = Arbeitszahl berechnet anhand VL, RL, Durchfluss und elektrischer Leistung laut Zähler
 
-![image](https://user-images.githubusercontent.com/3678079/209337176-20fb448f-2b19-4541-a566-7565d68fbec8.png)
-
+![image](https://user-images.githubusercontent.com/3678079/210962737-c93cb0e7-807c-4d18-8a1f-5ca7a8ecab16.png)
 
 # Heizlast
 
