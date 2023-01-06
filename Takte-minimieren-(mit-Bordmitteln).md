@@ -5,6 +5,7 @@ Gründe für das Takten sind vielfältig. Generell ist der physikalische Grund a
 
 * Wärmepumpe ist zu groß dimensioniert. Die Arotherm Plus liefert dann selbst bei 25 % Modulation zu viel Wärme und kann nicht "durchheizen"
 * Einzelraumregelungen (ERR) begrenzen die Wärmepumpe künstlich - dies häufig zusammen mit einer zu hohen Heizkurve, die das Problem versteckt
+* Fehlerhafter thermischer Abgleich: Durch falsche Durchflussraten baut die Wärmepumpe zu schnell ihr Energieintegral ab
 
 ## Auto Off On Modus: 2 Heizfenster je Außentemperatur einstellen
 
