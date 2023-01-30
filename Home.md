@@ -10,6 +10,8 @@ Die nachfolgenden Informationen sind unverbindlich und beschreiben ausschließli
 
 * $VL_{soll} = T_{wunsch} + (2,8 * Heizkurve^{0,8})*(T_{wunsch}- T_{außen})^{0,75}$
 
+> > hjhgj
+
 # Einstellungen
 ## Flüstermodus
 * 40 % FB (Reduktion) = Maximale Kompressorleistung 60 %
