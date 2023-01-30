@@ -3,7 +3,7 @@ Die nachfolgenden Informationen sind unverbindlich und beschreiben ausschließli
 # Informationen
 ## Berechnungen
 * Ermittlung Kälteertrag: dafür gibt es keine Sensoren, es wird berechnet (Wärmeleistung - Stromverbrauch).
-* *  Die aktuelle Heizleistung ergibt sich aus Durchfluss, Vorlauftemperatur und Rücklauftemperatur (sowie Dichte und Wärmekapazität von Wasser)
+ *  Die aktuelle Heizleistung ergibt sich aus Durchfluss, Vorlauftemperatur und Rücklauftemperatur (sowie Dichte und Wärmekapazität von Wasser)
 
 * * $Heizleistung = (T_{Vorlauf}-T_{Rücklauf}) * 1 \frac{kg}{l} * 1,16 \frac{Wh}{kg*K} * Durchfluss$
 * Berechnung VL Soll über Heizkurve: es gibt keine exakte Berechnung von Vaillant, eine Annäherung (HT Forum): 
