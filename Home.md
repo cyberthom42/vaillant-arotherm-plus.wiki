@@ -24,3 +24,6 @@ Die nachfolgenden Informationen sind unverbindlich und beschreiben ausschließli
 https://www.hausbau-forum.de/threads/vaillant-arotherm-plus-vwl-35-55-75.42822/post-610227
   * Normal - Nahezu Vollast, fängt mit 120 rpm an, geht dann auf 110 rpm zurück
   * Balance - Fängt mit 120 rpm an, geht dann auf 40 rpm zurück
+# Zubehör und Ersatzteile
+## Ersatzteile
+*  Leiterplatine Hydraulikstation VWZ MEH 97/6 : Teilenummer 0010033772
