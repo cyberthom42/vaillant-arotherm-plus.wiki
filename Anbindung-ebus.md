@@ -9,8 +9,11 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
 
 # Steuerung über ebus (erfolgreich getestet)
 `ebusctl write -c basv Hc1MinFlowTempDesired 30`
+
 `ebusctl write -c basv  Hc1SummerTempLimit 17`
+
 `ebusctl write -c basv  HwcTempDesired 55`
+
 `ebusctl write -c basv Hc1AutoOffMode (0=frostprotection;1=lowering;2=eco)`
 
 # Steuerung (bisher ohne Erfolg)
