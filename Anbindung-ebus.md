@@ -41,7 +41,7 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
 * * 0601031b000400 (veto Heizen aktiv)
 * Broadcast
 * * `grep BC /var/log/ebusd.log | grep -v 10feb50502 | grep -v 10feb510020601 | grep -v 10feb50802 | grep -v 10feb50502 | grep -v 10feb51603 | grep -v 10feb51608`
-* * 10feb505025c00 (immer 5c00)
+  * 10feb505025c00 (immer 5c00)
 * * 10feb508020900 
 * * 10feb508020901 (nois reduction)
 * * 10feb510020601 (immer 0601)
