@@ -36,5 +36,16 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
 * * 129 Flüstermodus aus, Zeitfenster Heizen (bzw. AT Durchheizen) oder WW aktiv
 
 # Unbekannte HEX-Werte
-* f115b52406020003001b00 - 0601031b000000
-* f115b52406020003001b00 - 0601031b000400 (veto Heizen aktiv)
+* f115b52406020003001b00
+* * 0601031b000000
+* * 0601031b000400 (veto Heizen aktiv)
+* Broadcast
+* * `grep BC /var/log/ebusd.log | grep -v 10feb50502 | grep -v 10feb510020601 | grep -v 10feb50802 | grep -v 10feb50502 | grep -v 10feb51603 | grep -v 10feb51608`
+* * 10feb505025c00 (immer 5c00)
+* * 10feb508020900 
+* * 10feb508020901 (nois reduction)
+* * 10feb510020601 (immer 0601)
+* * 10feb516080019521008040623
+* * 10feb51603010009
+* * 10feb51603019106
+
