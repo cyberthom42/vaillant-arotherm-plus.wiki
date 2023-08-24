@@ -34,3 +34,7 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
 * * 161  Flüsterbetrieb aktiv, Zeitfenster Heizen (bzw. AT Durchheizen) oder WW aktiv
 * * 128 Flüstermodus aus, Zeitfenster Heizen und/oder WW Standby
 * * 129 Flüstermodus aus, Zeitfenster Heizen (bzw. AT Durchheizen) oder WW aktiv
+
+# Unbekannte HEX-Werte
+* f115b52406020003001b00 - 0601031b000000
+* f115b52406020003001b00 - 0601031b000400 (veto Heizen aktiv)
