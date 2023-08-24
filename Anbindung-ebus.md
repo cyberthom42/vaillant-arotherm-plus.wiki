@@ -17,10 +17,9 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
 `ebusctl write -c basv Hc1AutoOffMode (0=frostprotection;1=lowering;2=eco)`
 
 # Steuerung (bisher ohne Erfolg)
-`
-ebusctl write -c hwc load on
-ebusctl w -c basv HwcSFMode 6 (soll den WW Speicher laden)
-`
+`ebusctl write -c hwc load on`
+
+`ebusctl w -c basv HwcSFMode 6 (soll den WW Speicher laden)`
 
 # Interpretation von ebus-Werten
 • hmu.State.2
