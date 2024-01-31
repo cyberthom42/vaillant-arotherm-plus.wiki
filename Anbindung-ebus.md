@@ -58,7 +58,7 @@ Ich nutze inzwischen einen Parameter unter B512. Das ist ein Polling den die VWZ
 uw,,StatusHydraulics,,,76,B512,1300,Pressure,m,UCH,10,bar,Systemdruck,Flow,m,UIN,,l/h,Durchflussrate,Unknown,m,UCH,,,,,,,,,`
 ```
 
-### chrizzzp - 
+### chrizzzp - Status00 SPLIT, bei AroTherm plus bisher nicht bestätigt
 Habe auch noch eine weitere Status-Message bei meiner **split **gefunden. Der Regler (ctlv2) fragt das alle 60s bei der hmu ab. Stecken verschiedene Informationen drin, die man aber auch schon in anderen Definitionen findet.
 `hcmode.inc:`
 ```
@@ -77,3 +77,4 @@ Braucht folgende Template-Definitionen:
 press10,UCH,10,bar,pressure
 flowrate,UIN,,l/h,flowrate
 ```
+
