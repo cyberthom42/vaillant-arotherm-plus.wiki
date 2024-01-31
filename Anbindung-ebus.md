@@ -49,20 +49,31 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
   * 10feb51603010009
   * 10feb51603019106
 
-### Beobachtungen aus dem Discussion Threads:
-(morphz), : Ich nutze inzwischen einen Parameter unter B512. Das ist ein Polling den die VWZIO an die HMU00 macht. Hier kommen alle 10 min der Durchfluss und der Heizwasserdruck durch. Ist nützlich um Heizleistung zu berechnen...
+# Beobachtungen aus dem Discussion Threads:
+### (morphz)
+Ich nutze inzwischen einen Parameter unter B512. Das ist ein Polling den die VWZIO an die HMU00 macht. Hier kommen alle 10 min der Durchfluss und der Heizwasserdruck durch. Ist nützlich um Heizleistung zu berechnen...
 ```
 # Status message for hydraulics,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`
 *uw,,,,,,B512,,,,,,,,,,,,,,,,,,,,,,,,,
 uw,,StatusHydraulics,,,76,B512,1300,Pressure,m,UCH,10,bar,Systemdruck,Flow,m,UIN,,l/h,Durchflussrate,Unknown,m,UCH,,,,,,,,,`
 ```
 
-chrizzzp
-Habe auch noch eine weitere Status-Message bei meiner split gefunden. Der Regler (ctlv2) fragt das alle 60s bei der hmu ab. Stecken verschiedene Informationen drin, die man aber auch schon in anderen Definitionen findet.
-
+### chrizzzp
+Habe auch noch eine weitere Status-Message bei meiner **split **gefunden. Der Regler (ctlv2) fragt das alle 60s bei der hmu ab. Stecken verschiedene Informationen drin, die man aber auch schon in anderen Definitionen findet.
 `hcmode.inc:`
 ```
 *r,,,,,,B511,,,,,,,,,,,,,,,,,,,,,,,,,`
 `r,,Status00,,,,,00,S00_SupplyTemp,,temp,,,,WaterPressure,,UCH,10,bar,,S00_CompressorModulation,,percent1,,,,CompressorState,,UCH,0=off;1=Heating Prerun;4=Heating;5=Heating Overrun;110=Defrosting,,,HeatingState,,UCH,8=off;9=Heating,,,field6,,UCH,,,,Defrost,,UCH,0=inactive;32=active,,,S00_CompressorPower,,percent1,,,
 ```
 
+### chrizzzp
+Und noch eine... pusht bei meiner Arotherm Split alle 10s diverse Temperaturen etc. von der Hydraulikstation (vwz00) zur hmu. Hab's bei mir in der hcmode.inc:
+```
+*uw,,,,,,"B512",,,,,,,
+uw,,StatusPushVWZ,VWZ data pushed every 10s to HMU,,,,11,,,temp:SupplyTemp;temp:ReturnTemp;temp:CondensorOutletTemp;temp:CondensorInletTemp;press10:WaterPressure;flowrate:SystemFlow;UCH;UCH,,
+```
+Braucht folgende Template-Definitionen:
+```
+press10,UCH,10,bar,pressure
+flowrate,UIN,,l/h,flowrate
+```
