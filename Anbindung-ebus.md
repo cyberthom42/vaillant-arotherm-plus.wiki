@@ -85,7 +85,8 @@ Bei meiner Split-Anlage kann ich das B512-Register 0f0201 manuell von der Hydrau
 
 vwz00.csv:
 ```
-*r,,,,,,B512,,,,,,,,,,,,,,,,,,,,,,,,, r,,vUnknownB512_0001,,,,,0F0001,,,UCH;UCH;UCH;temp:supplyimmersionheater;press10:WaterPressure;UCH,,
+*r,,,,,,B512,,,,,,,,,,,,,,,,,,,,,,,,, 
+r,,vUnknownB512_0001,,,,,0F0001,,,UCH;UCH;UCH;temp:supplyimmersionheater;press10:WaterPressure;UCH,,
 ```
 
 
