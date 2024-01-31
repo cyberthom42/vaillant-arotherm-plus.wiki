@@ -58,12 +58,12 @@ Ich nutze inzwischen einen Parameter unter B512. Das ist ein Polling den die VWZ
 uw,,StatusHydraulics,,,76,B512,1300,Pressure,m,UCH,10,bar,Systemdruck,Flow,m,UIN,,l/h,Durchflussrate,Unknown,m,UCH,,,,,,,,,`
 ```
 
-### chrizzzp - Status00 SPLIT, bei AroTherm plus bisher nicht bestätigt
+### chrizzzp/cluk1 - Status00 SPLIT, bei AroTherm plus bisher nicht bestätigt
 Habe auch noch eine weitere Status-Message bei meiner **split **gefunden. Der Regler (ctlv2) fragt das alle 60s bei der hmu ab. Stecken verschiedene Informationen drin, die man aber auch schon in anderen Definitionen findet.
 `hcmode.inc:`
 ```
-*r,,,,,,B511,,,,,,,,,,,,,,,,,,,,,,,,,`
-`r,,Status00,,,,,00,S00_SupplyTemp,,temp,,,,WaterPressure,,UCH,10,bar,,S00_CompressorModulation,,percent1,,,,CompressorState,,UCH,0=off;1=Heating Prerun;4=Heating;5=Heating Overrun;110=Defrosting,,,HeatingState,,UCH,8=off;9=Heating,,,field6,,UCH,,,,Defrost,,UCH,0=inactive;32=active,,,S00_CompressorPower,,percent1,,,
+*r,,,,,,"B511",,,,,,,,,,,,,,,,,,,,,,,,,
+r,,Status00,,,,,00,S00_SupplyTemp,,temp,,,,WaterPressure,,UCH,10,bar,,S00_CompressorModulation,,percent1,,,,CompressorState,,UCH,0=off;1=Heating Prerun;4=Heating;5=Heating Overrun;24=Hot Water;110=Defrosting,,,HeatingState,,UCH,8=off;9=Heating,,,field6,,UCH,,,,Defrost,,UCH,0=inactive;32=active,,,S00_CompressorPower,,percent1,,,
 ```
 
 ### chrizzzp
