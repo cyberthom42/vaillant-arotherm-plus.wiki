@@ -78,3 +78,20 @@ press10,UCH,10,bar,pressure
 flowrate,UIN,,l/h,flowrate
 ```
 
+
+### chrizzzp
+
+Bei meiner Split-Anlage kann ich das B512-Register 0f0201 manuell von der Hydraulikstation (vwz00) pollen. Es kommt die gleiche Antwort wie beim Register 0f0001, das der Regler (VRC720) in meiner Anlage alle 10 Sekunden von sich aus pollt. Einen Teil der Werte habe ich schon zugeordnet. Haben ggf. alle mit dem Heizstab (immersion heater) zu tun. Die anderen Werte ändern sich gerade nicht bei mir, vielleicht weil ich nie den Heizstab an habe. Falls das mal jemand testen will...
+
+vwz00.csv:
+```
+*r,,,,,,B512,,,,,,,,,,,,,,,,,,,,,,,,, r,,vUnknownB512_0001,,,,,0F0001,,,UCH;UCH;UCH;temp:supplyimmersionheater;press10:WaterPressure;UCH,,
+```
+
+
+
+
+
+
+
+
