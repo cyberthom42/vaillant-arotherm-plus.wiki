@@ -52,8 +52,8 @@ Hier ein Beispiel für ein Dashboard (aroTHERM plus 55/6)
 ### Beobachtungen aus dem Discussion Threads:
 (morphz), : Ich nutze inzwischen einen Parameter unter B512. Das ist ein Polling den die VWZIO an die HMU00 macht. Hier kommen alle 10 min der Durchfluss und der Heizwasserdruck durch. Ist nützlich um Heizleistung zu berechnen...
 `# Status message for hydraulics,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`
-`*uw,,,,,,B512,,,,,,,,,,,,,,,,,,,,,,,,,`
-`uw,,StatusHydraulics,,,76,B512,1300,Pressure,m,UCH,10,bar,Systemdruck,Flow,m,UIN,,l/h,Durchflussrate,Unknown,m,UCH,,,,,,,,,`
+*uw,,,,,,B512,,,,,,,,,,,,,,,,,,,,,,,,,
+uw,,StatusHydraulics,,,76,B512,1300,Pressure,m,UCH,10,bar,Systemdruck,Flow,m,UIN,,l/h,Durchflussrate,Unknown,m,UCH,,,,,,,,,`
 
 
 chrizzzp
