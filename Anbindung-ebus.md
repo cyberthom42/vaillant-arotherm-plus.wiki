@@ -94,8 +94,9 @@ r,,vUnknownB512_0001,,,,,0F0001,,,UCH;UCH;UCH;temp:supplyimmersionheater;press10
 
 
 Links zu relevanten github Topic:
-["New entries for 08.hmu.csv #330"](https://github.com/john30/ebusd-configuration/pull/330)
-["csv files tested on my ArothermPlus installation, tweaked for Home Assistant"](https://github.com/john30/ebusd-configuration/pull/377)
+[New entries for 08.hmu.csv #330](https://github.com/john30/ebusd-configuration/pull/330)
+
+[csv files tested on my ArothermPlus installation, tweaked for Home Assistant](https://github.com/john30/ebusd-configuration/pull/377)
 
 
 
