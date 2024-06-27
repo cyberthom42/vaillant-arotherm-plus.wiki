@@ -4,7 +4,7 @@ https://www.heizungsdiscount24.de/zubehoer/vaillant-kodierwiderstand-zum-aktivie
 
 https://www.youtube.com/watch?v=M4-LeFwrDzw
 
-# Automatsch kühlen:
+## Automatsch kühlen:
 Quelle: [Vailant: Kühlung aktivieren #756](https://github.com/john30/ebusd/discussions/756#discussioncomment-9830218)
 Automatisch kühlen wird gestartet, wenn
 
