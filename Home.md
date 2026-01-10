@@ -32,3 +32,12 @@ Aussehen der Platine in der Außeneinheit
 # Zubehör und Ersatzteile
 ## Ersatzteile
 *  Leiterplatine Hydraulikstation VWZ MEH 97/6 : Teilenummer 0010033772
+
+## Heizungspumpe
+Verbaut ist eine Wilo Para R15/7-50/iPWM1. Die Vaillant Ersatzteilnummer ist: 0010034350
+Die Pumpe ist über einen Molex-Stecker (3-polig) angeschlossen. Die Regelung basiert auf PWM.
+Eine Anleitung ist hier zu finden:
+[text](https://cms.media.wilo.com/dcidocpfinder/wilo189132/4230368/wilo189132.pdf)
+Forenbeiträge zur Pumpe:
+[text](https://www.haustechnikdialog.de/Forum/t/275921/Arotherm-Plus-125-6-F-788-Gebaeudekreis-Pumpenfehler)
+[text](https://www.hausbau-forum.de/threads/vaillant-erfahrungen-arotherm-plus-vwl-35-55-75.42822/page-97)
