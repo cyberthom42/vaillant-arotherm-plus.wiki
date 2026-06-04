@@ -11,11 +11,8 @@ Die Erkenntnisse dazu sind noch nicht vollständig, der aktuelle Stand ist hier 
 
 **Vorgehensweise der Analyse:**
 
-* Software-Emulation einer §14a Steuerbox über[ ControlBox](https://github.com/CiNcH83/controlbox) inkl. Web-Frontend
-* Aktivierung EEBUS in myVaillant-App und Aufnahme der emuliertem Steuerbox als vertrauenswürdiges Gerät (erfordert Internet-Verbindung des Gateways während der Registrierung der Steuerbox)
-* Aktivierung des EEBUS _use case_ LPC (Leistungsbegrenzung) über Web-Frontend der ControlBox (max. elektrische Leistung, Zeitdauer der Begrenzung)
-* Verfolgung des EBUS-Traffics über EBUS-Adapter und ebusd-Logfile-Auswertung
-* System: Arotherm Split VWL 105/5 AS S2 (Firmware: 351.09.02), Hydraulikstation VWL 127/5 IS (Firmware: 351.05.22), Regler VRC720/2 (Firmware: 411.05.14), Internet-Gateway VR921 (Firmware: 357.40.39)
-* Überprüfung der Leistungsbegrenzung über EBUS-Register b516 14 (s. Ergebnisse Punkt 1)
+siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16821026)
+
+**Erkenntnisse:**
 
 _[under construction]_
