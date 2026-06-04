@@ -7,9 +7,7 @@ Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über d
 Die Erkenntnisse dazu sind noch nicht ganz vollständig, der aktuelle Stand ist hier zusammengefasst:
 
 
-**Vorgehensweise der Analyse:**
-
-siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16821026)
+**Vorgehensweise der Analyse:** siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16821026)
 
 ## Momentanverbrauch auslesen
 
