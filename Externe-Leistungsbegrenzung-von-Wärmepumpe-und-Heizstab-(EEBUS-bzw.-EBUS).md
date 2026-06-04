@@ -7,7 +7,7 @@ Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über d
 Die Erkenntnisse dazu sind noch nicht vollständig, der aktuelle Stand hier zusammengefasst:
 
 
-### Vorgehensweise der Analyse:
+**Vorgehensweise der Analyse:**
 
 * Software-Emulation einer §14a Steuerbox über[ ControlBox](https://github.com/CiNcH83/controlbox) inkl. Web-Frontend
 * Aktivierung EEBUS in myVaillant-App und Aufnahme der emuliertem Steuerbox als vertrauenswürdiges Gerät (erfordert Internet-Verbindung des Gateways während der Registrierung der Steuerbox)
