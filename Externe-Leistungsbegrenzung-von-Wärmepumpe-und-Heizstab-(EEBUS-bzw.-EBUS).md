@@ -6,13 +6,56 @@ Im Zusammenspiel mit einer Steuerbox des Stromnetzbetreibers wird über **E**EBU
 
 Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über die _SG-Ready_-Kontakte S20/S21) besteht in der nun möglichen freien Einstellbarkeit der maximal erlaubten elektrischen Leistung, was sowohl für Wärmepumpe als auch Heizstab funktioniert (passende Firmwareversionen vorausgesetzt). Bei Vorhandensein eines EBUS-Adapters kann die Leistungsbegrenzung auch ohne EEBUS-Steuerbox genutzt bzw. "zweckentfremdet" werden, z.B. um die WP-Leistung an vorhandenen PV-Überschuss anzupassen oder vorhandene Energie aus einem Batteriespeicher entsprechend dosiert zu nutzen.
 
-Die Erkenntnisse dazu sind noch nicht vollständig, der aktuelle Stand ist hier zusammengefasst:
+Die Erkenntnisse dazu sind noch nicht ganz vollständig, der aktuelle Stand ist hier zusammengefasst:
 
 
 **Vorgehensweise der Analyse:**
 
 siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16821026)
 
-**Ergebnisse:**
+### Momentanverbrauch auslesen:
+
+Übermittlung der aktuellen elektrischen Leistung von Wärmepumpe bzw. Heizstab an das Gateway (EBUS) bzw. Steuerbox (EEBUS MPC, _monitoring of power consumption_) erfolgt Watt-genau durch Auslesen des EBUS-Registers `b516 14`:
+```
+08.hmu.csv/76.vwz.csv:
+r,,,ElectricPowerConsumptionWatt,,,,b516,14,value,,IGN:1,,,,value,,EXP,,W,current electrical power consumption (Watt)
+```
+
+### Leistungsbegrenzung setzen/löschen:
+
+erfolgt (in Watt, auf 10 Watt genau) durch Schreiben in das EBUS-Register `b531 01`:
+
+```
+08.hmu.csv/76.wvz.csv:
+w,hmu,,B531PowerLimit,external electrical power limit,,,b531,01,value,,UIN,-10,W,
+w,vwz,,B531PowerLimit,external electrical power limit,,,b531,01,value,,UIN,-10,W,
+```
+z.B. Leistungsbegrenzung Wärmepumpe auf 900 Watt:
+
+`ebusctl write -c hmu B531PowerLimit 900`
+
+MQTT-Topic: 
+`ebusd/hmu/B531PowerLimit/set` (Leistungsvorgabe als Payload)
+
+z.B. Leistungsbegrenzung Heizstab auf 1100 Watt:
+
+`ebusctl write -c vwz B531PowerLimit 1100`
+
+MQTT-Topic: 
+`ebusd/vwz/B531PowerLimit/set` (Leistungsvorgabe als Payload)
+
+z.B. Leistungsbegrenzung Wärmepumpe deaktivieren:
+
+`ebusctl write -c hmu B531PowerLimit -`
+
+z.B. vollständige Leistungsbegrenzung Heizstab (Heizstab aus):
+
+`ebusctl write -c vwz B531PowerLimit 0`
+
+* **WICHTIG**: Die Leistungsbegrenzung wird 15 min nach Aktivierung automatisch in der HMU/VWZ deaktiviert (ohne daß man im `b531 01` Register eine Änderung mitbekommt, d.h. wird nicht über den EBUS geschickt). Das bedeutet, daß man die Leistungsbegrenzung spätestens alle 15 min durch  Schreiben von `b531 01` erneuern muß (z.B. durch Automation realisierbar).
+
+* Im Betrieb mit der §14a Steuerbox wird durch das Gateway (VR921) alle 5 (!) Minuten die Leistungsbegrenzung durch Schreiben des Registers  `b531 01` in der HMU/VWZ erneuert.
+
+* **VORSICHT** - alles auf eigene Gefahr - man sollte hier wissen was man tut! Zu geringe bzw. unsinnige Leistungsvorgaben können zu ungewolltem Abschalten (oder permanter Drosselung oder ggf. anderem unerwarteten Verhalten) der Wärmepumpe führen!
 
 _[under construction]_
