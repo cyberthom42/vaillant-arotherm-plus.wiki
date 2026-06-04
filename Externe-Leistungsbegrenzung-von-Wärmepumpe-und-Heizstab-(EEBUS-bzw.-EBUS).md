@@ -6,7 +6,7 @@ Im Zusammenspiel mit einer Steuerbox des Stromnetzbetreibers wird über **E**EBU
 
 Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über die _SG-Ready_-Kontakte S20/S21) besteht in der nun möglichen freien Einstellbarkeit der maximal erlaubten elektrischen Leistung, was sowohl für Wärmepumpe als auch Heizstab funktioniert (passende Firmwareversionen vorausgesetzt). Bei Vorhandensein eines EBUS-Adapters kann des Leistungsbegrenzung auch - unabhängig von einer EEBUS-Steuerbox - "zweckentfremdet" werden, z.B. um die WP-Leistung an vorhandenen PV-Überschuss anzupassen oder vorhandene Energie aus einem Batteriespeicher entsprechend dosiert zu nutzen.
 
-Die Erkenntnisse dazu sind noch nicht vollständig, der aktuelle Stand hier zusammengefasst:
+Die Erkenntnisse dazu sind noch nicht vollständig, der aktuelle Stand ist hier zusammengefasst:
 
 
 **Vorgehensweise der Analyse:**
