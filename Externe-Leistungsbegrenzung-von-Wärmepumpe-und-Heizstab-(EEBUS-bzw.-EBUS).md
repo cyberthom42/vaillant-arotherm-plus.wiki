@@ -1,5 +1,3 @@
-
-
 Vaillant hat ab Firmware-Version [351.09.01](https://www.livinglabcologne.com/eebus-devices-de/) der Wärmepumpe (HMU) bzw. der Heizstab-Steuerung/Hydraulikstation (VWZ) die Möglichkeit einer (einstellbaren) Leistungsbegrenzung gemäß §14a EnWG (Begrenzung der Leistung/"Dimmen") implementiert, die unabhängig von den _SG-Ready_ Schaltkontakten funktioniert.
 
 Im Zusammenspiel mit einer Steuerbox des Stromnetzbetreibers wird über **E**EBUS ein Signal für die Leistungsbegrenzung ([EEBUS use case](https://www.eebus.org/wp-content/uploads/2023/04/20221222-EEBUS-Overview-Use-Cases-v1.7.pdf) **LPC**, _limitation of power consumption_) -  an das Vaillant-Internetgateway (z.B. VR921) gesendet. Das Gateway übersetzt das LPC-Signal (EEBUS) und sendet Vaillant-intern (über EBUS) entsprechende Vorgaben für die maximale Leistung an die Wärmepumpe, ein Abschaltsignal an den Heizstab sowie (noch unbestätigt) einen Hinweis an den Systemregler.
@@ -13,7 +11,7 @@ Die Erkenntnisse dazu sind noch nicht ganz vollständig, der aktuelle Stand ist 
 
 siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16821026)
 
-### Momentanverbrauch auslesen:
+### Momentanverbrauch auslesen
 
 Übermittlung der aktuellen elektrischen Leistung von Wärmepumpe bzw. Heizstab an das Gateway (EBUS) bzw. Steuerbox (EEBUS MPC, _monitoring of power consumption_) erfolgt Watt-genau durch Auslesen des EBUS-Registers `b516 14`:
 ```
@@ -21,8 +19,7 @@ siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/2
 r,,,ElectricPowerConsumptionWatt,,,,b516,14,value,,IGN:1,,,,value,,EXP,,W,current electrical power consumption (Watt)
 ```
 
-### Leistungsbegrenzung setzen/löschen:
-
+### Leistungsbegrenzung setzen/löschen
 erfolgt (in Watt, auf 10 Watt genau) durch Schreiben in das EBUS-Register `b531 01`:
 
 ```
