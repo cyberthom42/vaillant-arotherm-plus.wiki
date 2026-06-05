@@ -54,12 +54,37 @@ MQTT-Topic:
 
 * **VORSICHT** - alles auf eigene Gefahr - man sollte hier wissen was man tut! Zu geringe bzw. unsinnige Leistungsvorgaben können zu ungewolltem Abschalten (oder permanter Drosselung oder ggf. anderem unerwarteten Verhalten) der Wärmepumpe führen!
 
-* Überprüfung des Momentanverbrauchs ergab teilweise recht genaues Einhalten der vorgegebenen Leistungsbegrenzung. Ausnahme: Leistungsbegrenzung ist an der unteren Modulationsgrenze bzw. zu niedrig (z.B. für Warmwasseraufheizung). Das bewirkte nach kurzer Laufzeit bei niedriger Leistung ein vorzeitiges Abschalten des Kompressors. Vermutung: Die gesetzte Leistungsvorgabe nicht ausreichend bzw. sinnvoll für die angeforderten Heizleistung. 
+* Überprüfung des Momentanverbrauchs ergab für die Wärmepumpe ein recht genaues Einhalten der vorgegebenen Leistungsbegrenzung. Ausnahme: die Leistungsbegrenzung ist an der unteren Modulationsgrenze bzw. zu niedrig (z.B. für Warmwasseraufheizung). Das bewirkte nach kurzer Laufzeit bei niedriger Leistung ein vorzeitiges Abschalten des Kompressors. Vermutung: Die gesetzte Leistungsvorgabe nicht ausreichend bzw. sinnvoll für die angeforderten Heizleistung. 
 
 * Die Leistungsbegrenzung ist auch über die angezeigte Kompressormodulation/Lüftergeschwindigkeit indirekt sichtbar. Eine Absenkung der Vorlauf-Solltemperaturen bei aktivierter Leistungsbegrenzung wurde nicht beobachtet.
 
 * Läuft die Wärmepumpe längere Zeit mit Leistungsbegrenzung, kann nach Aufhebung der Begrenzung mit Wiederaufnahme der vollen Leistung der aktuelle Verbrauch kurz "überschießen", also höher als gewöhnlich sein, pegelt sich dann aber wieder auf normale Werte ein.
 
+* Das Verhalten des **Heizstabs** bei aktiver Leistungsbegrenzung ist etwas anders, da nur bestimmte Heizstab-spezifischen Leistungsstufen möglich sind (@tttooommmeeekkk): der Leistungsbezug des Heizstabes (in folgendem Beispiel auf 5kW bei 400V eingestellt) regelt sich nach Einschalten langsam hoch (beginnend mit 600W). Man hört auch am uniTOWER, wie nach und nach die Leistungsstufen geschaltet werden (leises Klicken). Die Leistungsstufen des Heizstabes in diesem Beispiel bei 400V-Betrieb (bis 5kW getestet, er könnte mehr) sind: 600W → 1.100W → 1.800W → 2.300W → 2.900W → 3.800W → 4.600W. Das kann/wird bei anderen Modellen oder 230V-Anschlüssen bzw. einphasigem Betrieb natürlich anders aussehen. Insofern ist es sinnvoll, die (modellabhängig bzw. anschlussabhängig) möglichen Leistungsstufen am Display des Hydraulik-Towers im LiveMonitor zu beobachten, wenn der Heizstab hochfährt (sich diese zu notieren) und die Dimm-Vorgabe dann jeweils mindestens 100W über die gewünschte Leistungsstufe einzustellen, da ansonsten die nächst-niedrigere Leistungsstufe vom Heizstab abgerufen wird. Die einstellbare Begrenzung lässt 100W-Schritte zu (also 1200 senden für 1,2kW Begrenzung, der Heizstab regelt in diesem Fall dann auf die 1.100W-Leistungsstufe).
+
+## Aktueller Status der Leistungsbegrenzung
+
+Ob sich Wärmepumpe und/oder Heizstab momentan im Zustand einer (externen) Leistungsbegrenzung befinden, wird Vaillant-seitig an mehreren Stellen angezeigt:
+
+**1. Hydraulikstation/Unitower:**
+
+Im **Live Monitor** wird in der Statusanzeige des Wärmeerzeugers abwechselnd die Statusinformation (z.B. `Heizen: Kompressor aktiv/Heizstab aktiv`) und (wenn aktiv) `Externe elektrische Leistungsbegrenzung aktiv` angezeigt. (Bei Firmware-Versionen der Hydraulikstation älter als 351.09.01 wird hier nur `S.176` angezeigt, was dem Statuscode für `Externe elektrische Leistungsbegrenzung aktiv` entspricht.)
+
+<img width="1200" height="338" alt="LiveMonitor_aktiv_all" src="https://github.com/user-attachments/assets/67620160-f53d-4ee0-a278-380bd2b6f085" />
+Beispiel: Statusanzeige bei aktiver Leistungsbegrenzung des Heizstabs (Quelle: @tttooommmeeekkk)
+
+***
+
+In der **Konfiguration** (Handwerkerebene, Untermenü _Externe Leistungsbegrenzung_) wird für die Dauer der Leistungsbegrenzung  `empfa(n)gen` angezeigt. Ist die Leistungsbegrenzung nicht aktiv, wird dort `nicht empfa(n)gen` angezeigt.
+
+<img width="1200" height="338" alt="WP_b531_aktiv2s" src="https://github.com/user-attachments/assets/df84344c-b9e5-47c1-b18d-5ca9df85ecea" />
+<img width="1200" height="338" alt="WP_b531_inaktiv1s" src="https://github.com/user-attachments/assets/ad2ed64a-6238-4bbb-861d-2b5122037279" />
+(Quelle: @tttooommmeeekkk)
+
+***
+Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das Menü) ein weiterer Eintrag `Leistungsbegrenzung WP` (Wärmepumpe) bzw. `Lstg.-begr.elektr.ZH` (Heizstab)angezeigt. Bei Auswahl erscheint dort der aktuelle gesetzte Vorgabewert für die maximale elektr. Leistung (in kW) des jeweiligen Wärmeerzeugers.
 
 
 _[under construction]_
+
+
