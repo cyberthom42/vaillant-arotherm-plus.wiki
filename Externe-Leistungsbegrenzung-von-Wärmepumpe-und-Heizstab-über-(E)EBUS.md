@@ -95,14 +95,39 @@ Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das M
 
 Menüeintrag _Ext. Leistungsreduzierung_ existiert erst ab sensoCOMFORT Version VRC 720/3. (Quelle: [Simulator](https://simulator.vaillant.com/vrc720_3/de/#/setup))
 
-**Vermutung** (unbestätigt mangels geeignetem Sysmtemregler): Wird aktiviert durch ein EBUS-Telegramm (_write_) vom Gateway an den Systemregler (hex: `f115b531020302`, das letzte Byte der Masters entspricht UCH-kodiert dem Wert 2 als Signal für den Regler den Menüpunkt  _Ext. Leistungsreduzierung_ auf _Aktiv_ zu setzen) sowie bei Aufhebung der Leistungsbegrenzung auch wieder deaktiviert (`f115b531020301`).
+**Vermutung** (unbestätigt mangels geeignetem Sysmtemregler): Anzeige im Regler wird aktiviert durch ein EBUS-Telegramm (_write_) vom Gateway an den Systemregler (hex: `f115b531020302`, das letzte Byte der Masters entspricht UCH-kodiert dem Wert 2 als Signal für den Regler den Menüpunkt  _Ext. Leistungsreduzierung_ auf _Aktiv_ zu setzen) sowie bei Aufhebung der Leistungsbegrenzung auch wieder deaktiviert (`f115b531020301`).
 
 ### 3. myVaillant App
 <img width="400" height="889" alt="584795907-99d18045-67d1-4271-aa75-39c91fec909ds" src="https://github.com/user-attachments/assets/182a6eaa-9fff-4b28-9710-2550b8c8d1e5" />
 
 Die Anzeige in der App erscheint nur, wenn der jeweilige Wärmeerzeuger auch tatsächlich gerade aktiv ist.
 
-_[under construction]_
+### 4. EBUS-Adapter
+
+**Anzeige der aktuell wirksamen externen Leistungsbegrenzung:**
+
+```
+08.hmu.csv:
+r,,,CurrentExtPowerLimit,,,,b51a,05ff355d,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
+```
+
+Genauigkeit: 0,1 kW. Bisher nur für Wärmepumpe (HMU) identifiziert (entsprechendes EBUS-Register für Heizstab noch nicht gefunden).
+
+**Anzeige der Statusinformation:**
+
+Der Statuscode 176 wird bei aktivierter Leistungsbegrenzung als sekundärer Statuscode in den Registern `b503 0003` und `b509 540200530d` mitgeschickt (man muß das 3. und 4. Byte der Antwort auch mit auswerten). Ist die Leistungsbegrenzung aktiv, hat das dann den Wert `b000` (UIN kodiert: 176). Wenn die Leistungsbegrenzung inaktiv ist, steht dort `ffff` was zu '-' dekodiert wird (in Home Assistant wird dann bei der Entität dann 'unbekannt' stehen).
+
+Die aktualisierten Definitionen für die Statuscodes lauten:
+
+```
+08.hmu.csv/76.vwz.csv:
+r,,,RunDataStatuscode,,,,b509,540200530d,value,,IGN:4,,,,value,,UIN,34=Frostschutz;100=Standby;101=Kompressorabschaltung;102=Kompressor gesperrt;103=Heizen Vorlauf;104=Kompressor aktiv;107=Heizen Nachlauf;114=Kuehlen Kompressor aktiv;125=Heizstab;131=Warmwasser Kompressorabschaltung;132=Warmwasser Kompressor gesperrt;133=Warmwasser Vorlauf;134=Warmwasser Kompressor aktiv;135=Warmwasser Heizstab aktiv;137=Warmwasser Nachlauf;141=Heizstababschaltung;142=Heizstab gesperrt;173=EVU Sperre;176=Ext. Leistungsbegrenzung;202=Pruefprogramm Entlueftung;203=Aktortest;212=Fehler Regler nicht erkannt;240=Fehler Kompressoroel Umgebung zu kalt;252=Luefter 1 blockiert;255=Luefter 1 Einlasstemp zu hoch;256=Luefter 1 Einlasstemp zu niedrig;260=Luefter 2 blockiert;273=Vorlauftemp zu niedrig;275=Durchfluss zu niedrig;276=Sperrkontakt S20 offen;277=Pumpenfehler Gebaeudekreis;280=Fehler Umrichter Kompressor;281=Fehler Umrichter Netzspannung;282=Fehler Umrichter Ueberhitzung;283=Enteisung zu lang;284=Vorlauf Enteisung zu niedrig;285=Temp Kompressorauslass zu niedrig;286=Heissgastemp Schalter geoeffnet;287=Luefter 1 Wind;288=Luefter 2 Wind;289=Strombegrenzung aktiv;290=Einschaltverzoegerung Kompressor;302=Hochdruckschalter geoeffnet;303=Kompressorauslass zu hoch;304=Verdampfungstemp zu niedrig;305=Kondensationstemp zu niedrig;306=Verdampfungstemp zu hoch;308=Kondensationstemp zu hoch;312=Ruecklauftemp zu niedrig;314=Ruecklauftemp zu hoch;351=Heizstab Vorlauftemp zu hoch;516=Enteisung;575=Umrichter interner Fehler;581=Umrichter nicht erkannt;590=Vier-Wege-Ventil Position nicht korrekt,,,value2,,UIN,176=Externe Leistungsbegrenzung,,
+r,,,Statuscode,,,,b503,0003,value,,UIN,34=Frostschutz;100=Standby;101=Kompressorabschaltung;102=Kompressor gesperrt;103=Heizen Vorlauf;104=Kompressor aktiv;107=Heizen Nachlauf;114=Kuehlen Kompressor aktiv;125=Heizstab;131=Warmwasser Kompressorabschaltung;132=Warmwasser Kompressor gesperrt;133=Warmwasser Vorlauf;134=Warmwasser Kompressor aktiv;135=Warmwasser Heizstab aktiv;137=Warmwasser Nachlauf;141=Heizstababschaltung;142=Heizstab gesperrt;173=EVU Sperre;176=Ext. Leistungsbegrenzung;202=Pruefprogramm Entlueftung;203=Aktortest;212=Fehler Regler nicht erkannt;240=Fehler Kompressoroel Umgebung zu kalt;252=Luefter 1 blockiert;255=Luefter 1 Einlasstemp zu hoch;256=Luefter 1 Einlasstemp zu niedrig;260=Luefter 2 blockiert;273=Vorlauftemp zu niedrig;275=Durchfluss zu niedrig;276=Sperrkontakt S20 offen;277=Pumpenfehler Gebaeudekreis;280=Fehler Umrichter Kompressor;281=Fehler Umrichter Netzspannung;282=Fehler Umrichter Ueberhitzung;283=Enteisung zu lang;284=Vorlauf Enteisung zu niedrig;285=Temp Kompressorauslass zu niedrig;286=Heissgastemp Schalter geoeffnet;287=Luefter 1 Wind;288=Luefter 2 Wind;289=Strombegrenzung aktiv;290=Einschaltverzoegerung Kompressor;302=Hochdruckschalter geoeffnet;303=Kompressorauslass zu hoch;304=Verdampfungstemp zu niedrig;305=Kondensationstemp zu niedrig;306=Verdampfungstemp zu hoch;308=Kondensationstemp zu hoch;312=Ruecklauftemp zu niedrig;314=Ruecklauftemp zu hoch;351=Heizstab Vorlauftemp zu hoch;516=Enteisung;575=Umrichter interner Fehler;581=Umrichter nicht erkannt;590=Vier-Wege-Ventil Position nicht korrekt,,,value2,,UIN,176=Externe Leistungsbegrenzung,,
+```
+
+(sekundärer Statuscode: `value2`, primärer Statuscode: `value`)
+
+Anpassung der Definitionen nach altem CSV-Format siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16902739).
 
 
 
