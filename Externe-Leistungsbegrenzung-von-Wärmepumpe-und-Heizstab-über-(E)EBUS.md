@@ -66,7 +66,7 @@ MQTT-Topic:
 
 Ob sich Wärmepumpe und/oder Heizstab momentan im Zustand einer (externen) Leistungsbegrenzung befinden, wird Vaillant-seitig an mehreren Stellen angezeigt:
 
-**1. Hydraulikstation/Unitower:**
+### 1. Hydraulikstation/Unitower:
 
 Im **Live Monitor** wird in der Statusanzeige des Wärmeerzeugers abwechselnd die Statusinformation (z.B. `Heizen: Kompressor aktiv/Heizstab aktiv`) und (wenn aktiv) `Externe elektrische Leistungsbegrenzung aktiv` angezeigt. (Bei Firmware-Versionen der Hydraulikstation älter als 351.09.01 wird hier nur `S.176` angezeigt, was dem Statuscode für `Externe elektrische Leistungsbegrenzung aktiv` entspricht.)
 
@@ -84,7 +84,12 @@ In der **Konfiguration** (Handwerkerebene, Untermenü _Konfiguration → Externe
 ***
 Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das Menü _Konfiguration_) ein bzw. zwei weiterer Einträge _Leistungsbegrenzung WP_ (Wärmepumpe) und ggf. _Lstg.-begr.elektr.ZH_ (Heizstab) angezeigt. Bei Auswahl der Menüpunkte erscheint dort der aktuell gesetzte Vorgabewert für die maximale elektr. Leistung (in kW) des jeweiligen Wärmeerzeugers.
 
+<img width="1200" height="339" alt="HS_b531_aktiv_alls" src="https://github.com/user-attachments/assets/fc83ed49-92e8-4f48-886c-3ea1f09e6ed5" />
+(Quelle: @tttooommmeeekkk)
+
+***
 
 _[under construction]_
+
 
 
