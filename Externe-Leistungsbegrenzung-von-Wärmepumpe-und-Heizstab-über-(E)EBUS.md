@@ -66,7 +66,7 @@ MQTT-Topic:
 
 Ob sich Wärmepumpe und/oder Heizstab momentan im Zustand einer (externen) Leistungsbegrenzung befinden, wird Vaillant-seitig an mehreren Stellen angezeigt:
 
-### 1. Hydraulikstation/Unitower:
+### 1. Hydraulikstation/Unitower
 
 Im **Live Monitor** wird in der Statusanzeige des Wärmeerzeugers abwechselnd die Statusinformation (z.B. `Heizen: Kompressor aktiv/Heizstab aktiv`) und (wenn aktiv) `Externe elektrische Leistungsbegrenzung aktiv` angezeigt. (Bei Firmware-Versionen der Hydraulikstation älter als 351.09.01 wird hier nur `S.176` angezeigt, was dem Statuscode für `Externe elektrische Leistungsbegrenzung aktiv` entspricht.)
 
@@ -89,7 +89,23 @@ Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das M
 
 ***
 
+### 2. Systemregler
+
+<img width="536" height="338" alt="Screenshot_20260605_100104" src="https://github.com/user-attachments/assets/0867007e-0362-4069-9320-bba48487b130" />
+
+Menüeintrag _Ext. Leistungsreduzierung_ existiert erst ab sensoCOMFORT Version VRC 720/3. (Quelle: [Simulator](https://simulator.vaillant.com/vrc720_3/de/#/setup))
+
+**Vermutung** (unbestätigt mangels geeignetem Sysmtemregler): Wird aktiviert durch ein EBUS-Telegramm (_write_) vom Gateway an den Systemregler (hex: `f115b531020302`, das letzte Byte der Masters entspricht UCH-kodiert dem Wert 2 als Signal für den Regler den Menüpunkt  _Ext. Leistungsreduzierung_ auf _Aktiv_ zu setzen) sowie bei Aufhebung der Leistungsbegrenzung auch wieder deaktiviert (`f115b531020301`).
+
+### 3. myVaillant App
+<img width="400" height="889" alt="584795907-99d18045-67d1-4271-aa75-39c91fec909ds" src="https://github.com/user-attachments/assets/182a6eaa-9fff-4b28-9710-2550b8c8d1e5" />
+
+Die Anzeige in der App erscheint nur, wenn der jeweilige Wärmeerzeuger auch tatsächlich gerade aktiv ist.
+
 _[under construction]_
+
+
+
 
 
 
