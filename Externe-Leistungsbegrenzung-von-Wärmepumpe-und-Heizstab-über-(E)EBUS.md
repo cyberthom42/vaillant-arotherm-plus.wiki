@@ -75,14 +75,14 @@ Beispiel: Statusanzeige bei aktiver Leistungsbegrenzung des Heizstabs (Quelle: @
 
 ***
 
-In der **Konfiguration** (Handwerkerebene, Untermenü _Externe Leistungsbegrenzung_) wird für die Dauer der Leistungsbegrenzung  `empfa(n)gen` angezeigt. Ist die Leistungsbegrenzung nicht aktiv, wird dort `nicht empfa(n)gen` angezeigt.
+In der **Konfiguration** (Handwerkerebene, Untermenü _Konfiguration → Externe Leistungsbegrenzung_) wird für die Dauer der Leistungsbegrenzung  `empfa(n)gen` angezeigt. Ist die Leistungsbegrenzung nicht aktiv, wird dort `nicht empfa(n)gen` angezeigt.
 
 <img width="1200" height="338" alt="WP_b531_aktiv2s" src="https://github.com/user-attachments/assets/df84344c-b9e5-47c1-b18d-5ca9df85ecea" />
 <img width="1200" height="338" alt="WP_b531_inaktiv1s" src="https://github.com/user-attachments/assets/ad2ed64a-6238-4bbb-861d-2b5122037279" />
 (Quelle: @tttooommmeeekkk)
 
 ***
-Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das Menü) ein weiterer Eintrag `Leistungsbegrenzung WP` (Wärmepumpe) bzw. `Lstg.-begr.elektr.ZH` (Heizstab)angezeigt. Bei Auswahl erscheint dort der aktuelle gesetzte Vorgabewert für die maximale elektr. Leistung (in kW) des jeweiligen Wärmeerzeugers.
+Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das Menü _Konfiguration_) ein bzw. zwei weiterer Einträge _Leistungsbegrenzung WP_ (Wärmepumpe) und ggf. _Lstg.-begr.elektr.ZH_ (Heizstab) angezeigt. Bei Auswahl der Menüpunkte erscheint dort der aktuell gesetzte Vorgabewert für die maximale elektr. Leistung (in kW) des jeweiligen Wärmeerzeugers.
 
 
 _[under construction]_
