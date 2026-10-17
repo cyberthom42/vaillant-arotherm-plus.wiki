@@ -111,7 +111,7 @@ Die Anzeige in der App erscheint nur, wenn der jeweilige Wärmeerzeuger auch tat
 r,,,CurrentB531PowerLimit,,,,b51a,05ff355d,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
 ```
 
-Genauigkeit: 0,1 kW. Bisher nur für Wärmepumpe (HMU) identifiziert (entsprechendes EBUS-Register für Heizstab noch nicht gefunden).
+Genauigkeit: 0,1 kW. Bisher nur für Wärmepumpe (HMU) identifiziert (entsprechendes EBUS-Register für Heizstab ggf. `b51a 05ff355e` ).
 
 **Anzeige der Statusinformation:**
 
