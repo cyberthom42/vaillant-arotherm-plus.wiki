@@ -138,7 +138,7 @@ Dieser Failsafe-Wert ist z.B. für die Arotherm Split VWL 105/5 AS S2 (Firmware:
 Er lässt sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als auch vom Heizstab (76.vwz.csv):
 
 ```
-r,,B531FailsafePowerLimit,,,,b531,02,ign,,IGN:2,,,,value,,UIN,-10,W,
+r,,,B531FailsafePowerLimit,,,,b531,02,ign,,IGN:2,,,,value,,UIN,-10,W,
 ```
 
 
