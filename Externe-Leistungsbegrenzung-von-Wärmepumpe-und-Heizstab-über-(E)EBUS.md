@@ -129,6 +129,18 @@ r,,,Statuscode,,,,b503,0003,value,,UIN,34=Frostschutz;100=Standby;101=Kompressor
 
 Anpassung der Definitionen nach altem CSV-Format siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16902739).
 
+## FailSafe-Leistungsbegrenzung:
+
+Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. HEMS) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway einen festen "Ausfall"-Ersatzwert (Failsafe) als Leistungsbegrenzung für den Wärmeerzeuger. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
+
+Dieser Failsafe-Wert ist z.B. für die Arotherm Split VWL 105/5 AS S2 (Firmware: 351.09.02) auf 3300 Watt voreingestellt.
+
+Er lässt sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als auch vom Heizstab (76.vwz.csv):
+
+```
+r,,B531FailsafePowerLimit,,,,b531,02,ign,,IGN:2,,,,value,,UIN,-10,W,
+```
+
 
 
 
