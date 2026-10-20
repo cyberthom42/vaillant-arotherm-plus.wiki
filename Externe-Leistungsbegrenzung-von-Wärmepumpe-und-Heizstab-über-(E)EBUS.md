@@ -117,11 +117,11 @@ Heizstab:
 r,,,CurrentB531PowerLimitVWZ,,,,b51a,05ff355e,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
 ```
 
-Genauigkeit: 0,1 kW.
+Genauigkeit: 0,1 kW. Der Wert wird auch angezeigt, wenn die Leistungsbegrenzung gesetzt, der Wärmeerzeuger aber momentan nicht aktiv ist.
 
 **Anzeige der Statusinformation:**
 
-Der Statuscode 176 wird bei aktivierter Leistungsbegrenzung als sekundärer Statuscode in den Registern `b503 0003` und `b509 540200530d` mitgeschickt (man muß das 3. und 4. Byte der Antwort auch mit auswerten). Ist die Leistungsbegrenzung aktiv, hat das dann den Wert `b000` (UIN kodiert: 176). Wenn die Leistungsbegrenzung inaktiv ist, steht dort `ffff` was zu '-' dekodiert wird (in Home Assistant wird dann bei der Entität dann 'unbekannt' stehen).
+Der Statuscode 176 wird bei aktivierter Leistungsbegrenzung als sekundärer Statuscode in den Registern `b503 0003` und `b509 540200530d` mitgeschickt (man muß das 3. und 4. Byte der Antwort auch mit auswerten). Ist die Leistungsbegrenzung aktiv, hat das dann den Wert `b000` (UIN kodiert: 176). Wenn die Leistungsbegrenzung inaktiv ist, steht dort `ffff` was zu '-' dekodiert wird (in Home Assistant wird dann bei der Entität dann 'unbekannt' stehen). Der Statuscode wird auch angezeigt, wenn der Wärmeerzeuger gerade nicht aktiv ist.
 
 Die aktualisierten Definitionen für die Statuscodes lauten:
 
