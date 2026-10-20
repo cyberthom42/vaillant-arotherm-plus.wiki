@@ -95,7 +95,7 @@ Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das M
 
 Menüeintrag _Ext. Leistungsreduzierung_ existiert erst ab sensoCOMFORT Version VRC 720/3. (Quelle: [Simulator](https://simulator.vaillant.com/vrc720_3/de/#/setup))
 
-**Vermutung** (unbestätigt mangels geeignetem Sysmtemregler): Anzeige im Regler wird aktiviert durch ein EBUS-Telegramm (_write_) vom Gateway an den Systemregler (hex: `f115b531020302`, das letzte Byte der Masters entspricht UCH-kodiert dem Wert 2 als Signal für den Regler den Menüpunkt  _Ext. Leistungsreduzierung_ auf _Aktiv_ zu setzen) sowie bei Aufhebung der Leistungsbegrenzung auch wieder deaktiviert (`f115b531020301`).
+**Vermutung** (unbestätigt mangels geeignetem Sysmtemregler): Anzeige im Regler wird aktiviert durch ein EBUS-Telegramm (_write_) vom Gateway an den Systemregler (hex: `f115b531020302`, das letzte Byte der Masters entspricht UCH-kodiert dem Wert 2 als Signal für den Regler, den Menüpunkt  _Ext. Leistungsreduzierung_ auf _Aktiv_ zu setzen) sowie bei Aufhebung der Leistungsbegrenzung auch wieder deaktiviert (`f115b531020301`). Dadurch wird vermutlich allein die Anzeige des Menüpunkts gesteuert und nicht in die Regelegung eingegriffen.
 
 ### 3. myVaillant App
 <img width="400" height="889" alt="584795907-99d18045-67d1-4271-aa75-39c91fec909ds" src="https://github.com/user-attachments/assets/182a6eaa-9fff-4b28-9710-2550b8c8d1e5" />
