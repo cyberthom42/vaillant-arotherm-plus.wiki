@@ -89,6 +89,22 @@ Bei aktiver Leistungsbegrenzung wird (kurz danach bzw. nach Neueinstieg in das M
 
 ***
 
+Für die neueren Modellreihen /8.1 und /8.2 (08.hmux0.csv) funktioniert die Leistungsbegrenzung ebenso (gleiche b531-Register, gleiches Timer-Verhalten). Bei diesen Modellen gibt es keinen Live-Monitor mehr, sondern entsprechende Statusanzeigen im  Display der Hydraulikstation unter „MENÜ | EINSTELLUNGEN | Fachhandwerkerebene | Diagnosecodes“.
+
+
+<img width="945" height="117" alt="670853371-ee921ef7-e3be-4c5d-8f6f-0671bbaa6c34" src="https://github.com/user-attachments/assets/37651a56-0bcd-4f96-a2bc-96af2b4e8849" />
+
+
+<img width="510" height="440" alt="670853869-6ca74d6c-0f26-4418-b0a5-c91ff734eb56" src="https://github.com/user-attachments/assets/2e7f9221-f498-44e2-80ec-a02a90881064" />
+Leistungsbegrenzung aktiv
+
+<img width="510" height="440" alt="670853808-bb4836d7-a13c-4aec-a898-f9b9378c99e0" src="https://github.com/user-attachments/assets/f958bf81-aede-48fa-be03-c70dd489c511" />
+Leistungsbegrenzung inaktiv
+
+(Quelle: @Oliver-H)
+
+***
+
 ### 2. Systemregler
 
 <img width="536" height="338" alt="Screenshot_20260605_100104" src="https://github.com/user-attachments/assets/0867007e-0362-4069-9320-bba48487b130" />
