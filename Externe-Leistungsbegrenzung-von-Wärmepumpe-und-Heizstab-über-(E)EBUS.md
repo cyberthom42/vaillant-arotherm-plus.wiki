@@ -151,6 +151,13 @@ r,,,Statuscode,,,,b503,0003,value,,UIN,34=Frostschutz;100=Standby;101=Kompressor
 
 Anpassung der Definitionen nach altem CSV-Format siehe [hier](https://github.com/cyberthom42/vaillant-arotherm-plus/discussions/20#discussioncomment-16902739).
 
+Der Status der externen Leistungsbegrenzung kann auch über folgende Definition ausgelesen werden:
+
+```
+08.hmu.csv:
+r,,,ExtSignalB531PowerLimit,,,,b51a,05ff355c,value,,IGN:3,,,,value,,UCH,0=off;1=on,,
+```
+
 ## FailSafe-Leistungsbegrenzung:
 
 Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. HEMS) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway einen festen "Ausfall"-Ersatzwert (Failsafe) als Leistungsbegrenzung für den Wärmeerzeuger. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
