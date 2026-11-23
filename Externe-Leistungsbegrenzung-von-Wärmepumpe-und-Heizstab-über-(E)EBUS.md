@@ -169,14 +169,11 @@ Er lässt sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als 
 ```
 r,,,B531FailsafePowerLimit,,,,b531,02,ign,,IGN:2,,,,value,,UIN,-10,W,
 ```
-## Leistungsbegrenzung über EEBUS (EEBUS-Home Assistant bridge)
+## Leistungsbegrenzung über EEBUS (Home Assistant)
 
 Der Vollständigkeit halber (bisher nicht selbst getestet) sei auf diesen diesen Ansatz hingewiesen, der über eine EEBUS-Integration für Home Assistant funktioniert. Es wird von Home Assistant über eine zwischengeschaltete EEBUS bridge (Software, kann lokal laufen) mit dem Vaillant-Gateway (VR921/VR940) direkt über EEBUS kommuniziert. Ein EBUS-Adapter sowie ebusd-Installation ist in diesem Fall nicht notwendig (es lassen sich allerdings deutlich weniger Daten/Parameter auslesen/beeinflussen als über EBUS).
 
 [https://github.com/volschin/eebus-ha-bridge](https://github.com/volschin/eebus-ha-bridge)
-
-
-
 
 
 
