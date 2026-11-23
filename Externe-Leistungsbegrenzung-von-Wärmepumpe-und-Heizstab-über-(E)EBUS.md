@@ -2,7 +2,7 @@ Vaillant hat ab Firmware-Version [351.09.01](https://www.livinglabcologne.com/ee
 
 Im Zusammenspiel mit einer EEBUS- und LPC-kompatiblen Steuerbox des Stromnetzbetreibers wird über **E**EBUS ein Signal für die Leistungsbegrenzung ([EEBUS use case](https://www.eebus.org/wp-content/uploads/2023/04/20221222-EEBUS-Overview-Use-Cases-v1.7.pdf) **LPC**, _limitation of power consumption_) -  an das Vaillant-Internetgateway (z.B. VR921, VR940) gesendet. Das Gateway übersetzt das LPC-Signal (EEBUS) und sendet Vaillant-intern (über EBUS) entsprechende Vorgaben für die maximale Leistung an die Wärmepumpe, ein Abschaltsignal an den Heizstab sowie (noch unbestätigt) einen Hinweis an den Systemregler.
 
-Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über die _SG-Ready_-Kontakte S20/S21) besteht in der nun möglichen freien Einstellbarkeit der maximal erlaubten elektrischen Leistung, was sowohl für Wärmepumpe als auch Heizstab funktioniert (passende Firmwareversionen vorausgesetzt). Bei Vorhandensein eines EBUS-Adapters kann die Leistungsbegrenzung auch ohne EEBUS-Steuerbox genutzt bzw. "zweckentfremdet" werden, z.B. um die WP-Leistung an vorhandenen PV-Überschuss anzupassen oder vorhandene Energie aus einem Batteriespeicher entsprechend dosiert zu nutzen.
+Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über die _SG-Ready_-Kontakte S20/S21) besteht in der nun möglichen freien Einstellbarkeit der maximal erlaubten elektrischen Leistung, was sowohl für Wärmepumpe als auch Heizstab funktioniert (passende Firmwareversionen vorausgesetzt). Bei Vorhandensein eines EBUS-Adapters kann die Leistungsbegrenzung auch ohne EEBUS-Steuerbox genutzt bzw. "zweckentfremdet" werden, z.B. um die WP-Leistung generell zu drosseln (ohne den Flüsterbetrieb bemühen zu müssen) oder an einen ggf. vorhandenen PV-Überschuss anzupassen oder vorhandene Energie aus einem Batteriespeicher entsprechend dosiert zu nutzen.
 
 Die Erkenntnisse dazu sind noch nicht ganz vollständig, der aktuelle Stand ist hier zusammengefasst:
 
@@ -169,6 +169,15 @@ Er lässt sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als 
 ```
 r,,,B531FailsafePowerLimit,,,,b531,02,ign,,IGN:2,,,,value,,UIN,-10,W,
 ```
+## Leistungsbegrenzung über EEBUS (EEBUS-Home Assistant bridge)
+
+Der Vollständigkeit halber (bisher nicht selbst getestet) sei auf diesen diesen Ansatz hingewiesen, der über eine EEBUS-Integration für Home Assistant funktioniert. Es wird von Home Assistant über eine zwischengeschaltete EEBUS bridge (Software, kann lokal laufen) mit dem Vaillant-Gateway (VR921/VR940) direkt über EEBUS kommuniziert. Ein EBUS-Adapter sowie ebusd-Installation ist in diesem Fall nicht notwendig (es lassen sich allerdings deutlich weniger Daten/Parameter auslesen/beeinflussen als über EBUS).
+
+[https://github.com/volschin/eebus-ha-bridge](https://github.com/volschin/eebus-ha-bridge)
+
+
+
+
 
 
 
