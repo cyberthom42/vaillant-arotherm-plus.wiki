@@ -56,7 +56,9 @@ MQTT-Topic:
 
 * Überprüfung des Momentanverbrauchs ergab für die Wärmepumpe ein recht genaues Einhalten der vorgegebenen Leistungsbegrenzung. Ausnahme: die Leistungsbegrenzung ist an der unteren Modulationsgrenze bzw. zu niedrig (z.B. für Warmwasseraufheizung). Das bewirkte nach kurzer Laufzeit bei niedriger Leistung ein vorzeitiges Abschalten des Kompressors. Vermutung: Die gesetzte Leistungsvorgabe ist nicht ausreichend bzw. nicht sinnvoll für die angeforderte Heizleistung. 
 
-* Die Leistungsbegrenzung ist auch über die angezeigte Kompressormodulation indirekt sichtbar. Eine Absenkung der Vorlauf-Solltemperaturen bei aktivierter Leistungsbegrenzung wurde nicht beobachtet. Interessant ist, daß die Lüfter-Geschwindigkeit durch die Leistungsbegrenzung selbst nicht beeinflusst wird, d.h. es ist ggf. ein Betrieb mit reduzierter Leistung bei voller Lüfterdrehzahl möglich (Stichwort: Abtauzyklen des Verdichters).  
+* Die Leistungsbegrenzung ist auch über die angezeigte Kompressormodulation indirekt sichtbar. Eine Absenkung der Vorlauf-Solltemperaturen bei aktivierter Leistungsbegrenzung wurde nicht beobachtet. 
+
+* Interessanterweise wird die Lüfter-Geschwindigkeit durch die Leistungsbegrenzung selbst nicht beeinflusst wird, d.h. es ist ggf. ein Betrieb mit reduzierter Leistung bei voller Lüfterdrehzahl möglich (Stichwort: Abtauzyklen des Verdichters).  
 
 * Läuft die Wärmepumpe längere Zeit mit Leistungsbegrenzung, kann nach Aufhebung der Begrenzung mit Wiederaufnahme der vollen Leistung der aktuelle Verbrauch kurz "überschießen", also höher als gewöhnlich sein, pegelt sich dann aber wieder auf normale Werte ein.
 
