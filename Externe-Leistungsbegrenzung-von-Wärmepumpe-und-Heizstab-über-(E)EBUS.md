@@ -136,13 +136,13 @@ Heizstab:
 r,,,CurrentB531PowerLimitVWZ,,,,b51a,05ff355e,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
 ```
 
-Genauigkeit: 0,1 kW. Der Wert wird nur angezeigt, wenn auch eine Leistungsbegrenzung gesetzt ist (sonst meldet ebusd `ERR: invalid position in decode`), und auch dann wenn der Wärmeerzeuger gerade nicht aktiv ist.
+Genauigkeit: 0,1 kW. Der Wert wird nur angezeigt, wenn auch eine Leistungsbegrenzung gesetzt ist (sonst meldet ebusd `ERR: invalid position in decode`). Die Anzeige funktioniert auch dann, wenn der Wärmeerzeuger gerade nicht aktiv ist.
 
 **Anzeige der Statusinformation:**
 
 Der Statuscode 176 wird bei aktivierter Leistungsbegrenzung als **sekundärer** Statuscode in den Registern `b503 0003` und `b509 540200530d` mitgeschickt (man muß das 3. und 4. Byte der Antwort auch mit auswerten). Ist die Leistungsbegrenzung aktiv, hat das dann den Wert `b000` (UIN kodiert: 176). Wenn die Leistungsbegrenzung inaktiv ist, steht dort `ffff` was zu '-' dekodiert wird (in Home Assistant wird dann bei der Entität dann 'unbekannt' stehen). Der Statuscode wird auch angezeigt, wenn der Wärmeerzeuger gerade nicht aktiv ist.
 
-Wird die Wärmepumpe auf 0 W begrenzt, so wird der Kompressor gesperrt (Anzeige primärer Statuscode 102: `Kompressor gesperrt`).
+Wird die Wärmepumpe auf 0 W begrenzt, so wird der Kompressor für den Zeitraum der Begrenzung gesperrt (Anzeige primärer Statuscode 102: `Kompressor gesperrt`).
 
 Die entsprechend aktualisierten Definitionen für die Statuscodes lauten:
 
