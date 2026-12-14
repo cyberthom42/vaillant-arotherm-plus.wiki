@@ -2,7 +2,7 @@ Vaillant hat ab Firmware-Version [351.09.01](https://www.livinglabcologne.com/ee
 
 Im Zusammenspiel mit einer EEBUS- und LPC-kompatiblen Steuerbox des Stromnetzbetreibers wird über **E**EBUS ein Signal für die Leistungsbegrenzung ([EEBUS use case](https://www.eebus.org/wp-content/uploads/2023/04/20221222-EEBUS-Overview-Use-Cases-v1.7.pdf) **LPC**, _limitation of power consumption_) -  an das Vaillant-Internetgateway (z.B. VR921, VR940) gesendet. Das Gateway übersetzt das LPC-Signal (EEBUS) und sendet Vaillant-intern (über EBUS) entsprechende Vorgaben für die maximale Leistung an die Wärmepumpe, ein Abschaltsignal an den Heizstab sowie (noch unbestätigt) einen Hinweis an den Systemregler.
 
-Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über die _SG-Ready_-Kontakte S20/S21) besteht in der nun möglichen freien Einstellbarkeit der maximal erlaubten elektrischen Leistung, was sowohl für Wärmepumpe als auch Heizstab funktioniert (passende Firmwareversionen vorausgesetzt). Bei Vorhandensein eines EBUS-Adapters kann die Leistungsbegrenzung auch ohne EEBUS-Steuerbox genutzt bzw. "zweckentfremdet" werden, z.B. um die WP-Leistung generell zu drosseln (ohne den Flüsterbetrieb bemühen zu müssen) oder an einen ggf. vorhandenen PV-Überschuss anzupassen oder vorhandene Energie aus einem Batteriespeicher entsprechend dosiert zu nutzen.
+Der wesentliche Unterschied zum kompletten Abschalten der Wärmerzeuger (über die _SG-Ready_-Kontakte S20/S21) besteht in der nun möglichen freien Einstellbarkeit der maximal erlaubten elektrischen Leistung, was sowohl für Wärmepumpe als auch Heizstab funktioniert (passende Firmwareversionen vorausgesetzt). Bei Vorhandensein eines EBUS-Adapters kann die Leistungsbegrenzung auch ohne EEBUS-Steuerbox genutzt bzw. "zweckentfremdet" werden, z.B. um die WP-Leistung generell zu drosseln (ohne den Flüsterbetrieb bemühen zu müssen) oder an einen ggf. vorhandenen PV-Überschuss anzupassen oder vorhandene Energie aus einem Batteriespeicher entsprechend dosiert zu nutzen. Zudem lässt sich damit natürlich auch ein Wärmeerzeuger (temporär) sperren (bei Begrenzung auf 0 W).
 
 Die Erkenntnisse dazu sind noch nicht ganz vollständig, der aktuelle Stand ist hier zusammengefasst:
 
@@ -136,13 +136,15 @@ Heizstab:
 r,,,CurrentB531PowerLimitVWZ,,,,b51a,05ff355e,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
 ```
 
-Genauigkeit: 0,1 kW. Der Wert wird auch angezeigt, wenn die Leistungsbegrenzung gesetzt, der Wärmeerzeuger aber momentan nicht aktiv ist.
+Genauigkeit: 0,1 kW. Der Wert wird nur angezeigt, wenn auch eine Leistungsbegrenzung gesetzt ist (sonst meldet ebusd `ERR: invalid position in decode`), und auch dann wenn der Wärmeerzeuger gerade nicht aktiv ist.
 
 **Anzeige der Statusinformation:**
 
-Der Statuscode 176 wird bei aktivierter Leistungsbegrenzung als sekundärer Statuscode in den Registern `b503 0003` und `b509 540200530d` mitgeschickt (man muß das 3. und 4. Byte der Antwort auch mit auswerten). Ist die Leistungsbegrenzung aktiv, hat das dann den Wert `b000` (UIN kodiert: 176). Wenn die Leistungsbegrenzung inaktiv ist, steht dort `ffff` was zu '-' dekodiert wird (in Home Assistant wird dann bei der Entität dann 'unbekannt' stehen). Der Statuscode wird auch angezeigt, wenn der Wärmeerzeuger gerade nicht aktiv ist.
+Der Statuscode 176 wird bei aktivierter Leistungsbegrenzung als **sekundärer** Statuscode in den Registern `b503 0003` und `b509 540200530d` mitgeschickt (man muß das 3. und 4. Byte der Antwort auch mit auswerten). Ist die Leistungsbegrenzung aktiv, hat das dann den Wert `b000` (UIN kodiert: 176). Wenn die Leistungsbegrenzung inaktiv ist, steht dort `ffff` was zu '-' dekodiert wird (in Home Assistant wird dann bei der Entität dann 'unbekannt' stehen). Der Statuscode wird auch angezeigt, wenn der Wärmeerzeuger gerade nicht aktiv ist.
 
-Die aktualisierten Definitionen für die Statuscodes lauten:
+Wird die Wärmepumpe auf 0 W begrenzt, so wird der Kompressor gesperrt (Anzeige primärer Statuscode 102: `Kompressor gesperrt`).
+
+Die entsprechend aktualisierten Definitionen für die Statuscodes lauten:
 
 ```
 08.hmu.csv/76.vwz.csv:
