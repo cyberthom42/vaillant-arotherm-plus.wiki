@@ -128,12 +128,12 @@ Die Anzeige in der App erscheint nur, wenn der jeweilige Wärmeerzeuger auch tat
 Wärmepumpe:
 ```
 08.hmu.csv:
-r,,,CurrentB531PowerLimitHMU,,,,b51a,05ff355d,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
+r,,,CurrentB531PowerLimitHMU,,,,b51a,05ff355d,value,,IGN:3,,,,value,,UIN,10,kW,current external power limit
 ```
 Heizstab:
 ```
 76.vwz.csv:
-r,,,CurrentB531PowerLimitVWZ,,,,b51a,05ff355e,value,,IGN:3,,,,value,,UCH,10,kW,current external power limit
+r,,,CurrentB531PowerLimitVWZ,,,,b51a,05ff355e,value,,IGN:3,,,,value,,UIN,10,kW,current external power limit
 ```
 
 Genauigkeit: 0,1 kW. Der Wert wird nur angezeigt, wenn auch eine Leistungsbegrenzung gesetzt ist (sonst meldet ebusd `ERR: invalid position in decode`). Die Anzeige funktioniert auch dann, wenn der Wärmeerzeuger gerade nicht aktiv ist.
@@ -163,17 +163,20 @@ Der Status der externen Leistungsbegrenzung kann auch über folgende Definition 
 r,,,ExtSignalB531PowerLimit,,,,b51a,05ff355c,value,,IGN:3,,,,value,,UCH,0=off;1=on,,
 ```
 
-## FailSafe-Leistungsbegrenzung:
+## Leistungsgrenzen und FailSafe-Verhalten:
+
+...
 
 Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. HEMS) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway einen festen "Ausfall"-Ersatzwert (Failsafe) als Leistungsbegrenzung für den Wärmeerzeuger. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
-
-Dieser Failsafe-Wert ist z.B. für die Arotherm Split VWL 105/5 AS S2 (Firmware: 351.09.02) auf 3300 Watt voreingestellt.
 
 Er lässt sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als auch vom Heizstab (76.vwz.csv):
 
 ```
-r,,,B531FailsafePowerLimit,,,,b531,02,ign,,IGN:2,,,,value,,UIN,-10,W,
+r,,,B531FailsafePowerLimit,,,,b531,02,minpower,,UIN,-10,W,,maxpower,,UIN,-10,W,
 ```
+
+Die minimale Leistung (`minpower`) ist z.B. für die Arotherm Split VWL 105/5 AS S2 (Firmware: 351.09.02) auf 960 W und der Failsafe-Wert (`maxpower`)  auf 3300 Watt voreingestellt.
+
 ## Leistungsbegrenzung über EEBUS (Home Assistant)
 
 Der Vollständigkeit halber (bisher nicht selbst getestet) sei auf diesen Ansatz hingewiesen, der über eine EEBUS-Integration für Home Assistant funktioniert. Es wird von Home Assistant über eine zwischengeschaltete EEBUS bridge (Software, kann lokal laufen) mit dem Vaillant-Gateway (VR921/VR940) direkt über EEBUS kommuniziert. Ein EBUS-Adapter sowie ebusd-Installation ist in diesem Fall nicht notwendig. Es lassen sich allerdings deutlich weniger Daten/Parameter auslesen/beeinflussen als über EBUS/ebusd.
