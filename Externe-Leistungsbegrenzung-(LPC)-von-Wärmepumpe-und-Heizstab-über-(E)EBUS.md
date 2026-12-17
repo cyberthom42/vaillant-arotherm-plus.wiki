@@ -163,19 +163,23 @@ Der Status der externen Leistungsbegrenzung kann auch über folgende Definition 
 r,,,ExtSignalB531PowerLimit,,,,b51a,05ff355c,value,,IGN:3,,,,value,,UCH,0=off;1=on,,
 ```
 
-## Leistungsgrenzen und FailSafe-Verhalten:
+## LPC-Limits und FailSafe-Verhalten:
 
-...
+Jeder LPC-fähige Wärmeerzeuger teilt über ein eigenes B531-Register, das z.B. regelmäßig vom Gateway abgefragt wird, untere und obere Grenzwerte (Limits)  für die Leistungsbegrenzung mit. 
 
-Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. HEMS) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway einen festen "Ausfall"-Ersatzwert (Failsafe) als Leistungsbegrenzung für den Wärmeerzeuger. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
-
-Er lässt sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als auch vom Heizstab (76.vwz.csv):
+Diese LPC-Limits lassen sich über EBUS abfragen, sowohl von der Wärmepumpe (08.hmu.csv) als auch vom Heizstab (76.vwz.csv):
 
 ```
-r,,,B531FailsafePowerLimit,,,,b531,02,minpower,,UIN,-10,W,,maxpower,,UIN,-10,W,
+r,,,B531FailsafePowerLimit,,,,b531,02,lowerlimit,,UIN,-10,W,,upperlimit,,UIN,-10,W,
 ```
 
-Die minimale Leistung (`minpower`) ist z.B. für die Arotherm Split VWL 105/5 AS S2 (Firmware: 351.09.02) auf 960 W und der Failsafe-Wert (`maxpower`)  auf 3300 Watt voreingestellt.
+Das **untere** Limit (`lowerlimit`) ist z.B. für die Arotherm Split VWL 105/5 AS S2 (Firmware: 351.09.02) auf 960 W und das **obere** Limit/Failsafe-Wert (`upperlimit`) auf 3300 Watt voreingestellt.
+
+Bei Wärmepumpen entspricht das **untere** LPC-Limit (`lowerlimit`) der elektrischen Leistung an der unteren Modulationsgrenze (modellabhängig), unterhalb der der Kompressor nicht anlaufen wird (Anzeige primärer Statuscode 102: `Kompressor gesperrt`). Ebenso wird der Heizstab mit einem unteren LPC-Limit, das  kleiner als die niedrigste Leistungsstufe des Heizstabs (siehe oben) ist, abgeschaltet (noch unbestätigt).
+
+Das **obere** LPC-Limit (`upperlimit`)...
+
+Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. dem lokalen Energiemanager) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway den **oberen** LPC-Grenzwert als "Ausfall"-Ersatzwert (**Failsafe**) zur  Leistungsbegrenzung des Wärmeerzeugers. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
 
 ## Leistungsbegrenzung über EEBUS (Home Assistant)
 
