@@ -163,7 +163,7 @@ Der Status der externen Leistungsbegrenzung kann auch über folgende Definition 
 r,,,ExtSignalB531PowerLimit,,,,b51a,05ff355c,value,,IGN:3,,,,value,,UCH,0=off;1=on,,
 ```
 
-## LPC-Limits und FailSafe-Verhalten:
+## LPC-Limits und FailSafe-Verhalten
 
 Jeder LPC-fähige Wärmeerzeuger teilt über ein eigenes B531-Register, das z.B. regelmäßig vom Gateway abgefragt wird, untere und obere Grenzwerte (Limits)  für die Leistungsbegrenzung mit. 
 
@@ -179,7 +179,7 @@ Bei Wärmepumpen entspricht das **untere** LPC-Limit (`lowerlimit`) der elektris
 
 Im Gegensatz dazu repräsentiert das **obere** LPC-Limit (`upperlimit`) nicht zwangsläufig den oberen Grenzwert der möglichen LPC-Leistungsbegrenzung (die z.B. **manuell** per (E)EBUS auch auf höhere Werte gesetzt werden kann), sondern ist die elektrische Leistung, auf die **automatisch** durch das Gateway limitiert wird, wenn ein LPC-Signal über EEBUS anliegt (z.B. vom Energy-Manager). Dabei wird zunächst die Wärmepumpe bei der Nutzung des Leistungsbudgets priorisiert (bis zum oberen LPC-Limit), die verbleibende Leistung wird dem Heizstab zugeordnet. Interessant ist in diesem Zusammenhang auch, daß der Wert für das obere LPC-Limit (`upperlimit`) des Heizstabs über die jeweils eingestellten maximale Leistung des Heizstabs (Einstellung D.126 in der Hydraulikstation) geändert werden kann (siehe dazu [Analysen von @meierchen006](https://github.com/john30/ebusd-configuration/pull/680#issuecomment-7706920823)). Für die Wärmepumpe ist eine Beeinflussungsmöglichkeit des oberen LPC-Limits (`upperlimit`) bisher nicht bekannt. 
 
-Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. dem lokalen Energiemanager) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway den **oberen** LPC-Grenzwert außerdem auch als "Ausfall"-Ersatzwert (**Failsafe**) zur  Leistungsbegrenzung des Wärmeerzeugers. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
+Für den Fall, daß die EEBUS-Verbindung zwischen der LPC-Steuerbox des Netzbetreibers (bzw. dem lokalen Energiemanager) und dem Gateway unterbrochen wird (also das EEBUS "hartbeat"-Signal für mind. zwei Minuten ausfällt), setzt das Gateway den **oberen** LPC-Grenzwert (`upperlimit`) außerdem auch als "Ausfall"-Ersatzwert (**Failsafe**) zur  Leistungsbegrenzung des Wärmeerzeugers. Hintergrund dieses Verhaltens ist vermutlich, daß selbst bei Kommunikationsproblemen mit der Steuerbox eine Leistungsbegrenzung sichergestellt wird, um das Netz auch in diesem Fall zu schützen.
 
 ## Leistungsbegrenzung über EEBUS (Home Assistant)
 
